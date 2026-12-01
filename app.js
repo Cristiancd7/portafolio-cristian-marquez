@@ -513,6 +513,17 @@ const projects = [
   }
 ];
 
+// Nuevas piezas. La colección anterior conserva su orden.
+projects.unshift(
+  {title:'Aviso de sede 21', category:'Impresos', image:'sede21', mockup:'fachada', description:'Aviso institucional para comunicar la oferta educativa en la sede. Incluye presentación en fachada y arte final.'},
+  {title:'Diplomado en tecnología e innovación', category:'Campañas', image:'diplomado', mockup:'poster', description:'Flyer informativo para la convocatoria del diplomado de la Corporación Universitaria Reformada y aliados.'},
+  {title:'Inducción INTEBIEN', category:'Social media', image:'induccion', mockup:'phone', description:'Pieza vertical de bienvenida e inducción, presentada en un teléfono.'},
+  {title:'Carnet institucional', category:'Identidad', image:'carnet', format:'svg', mockup:'badge', description:'Aplicación de identidad en un carnet. Los datos y el código de la muestra son ficticios.'},
+  {title:'Convocatoria de talento', category:'Campañas', image:'contrataciones', mockup:'phone', description:'Plantilla de contratación para asesora comercial en formato vertical.'},
+  {title:'Menú Compadres del Chicharrón', category:'Impresos', image:'compadre', mockup:'menu', description:'Menú gastronómico de formato largo con salchipapas, perros calientes y hamburguesas.'},
+  {title:'Video sede 20', category:'Audiovisual', image:'sede20', mockup:'phone', description:'Recorrido audiovisual vertical por espacios de la sede 20 de INTEBIEN, reproducible aquí.'}
+);
+
 document.documentElement.classList.add('js');
 const filters = document.querySelector('#filters');
 const gallery = document.querySelector('#projects');
@@ -684,6 +695,28 @@ const projectPieces = {
   ]
 };
 Object.assign(projectPieces,{"247390109-0": [{"image": "247390109-0", "format": "webp"}, {"image": "247390109-1", "format": "webp"}], "247390069-0": [{"image": "247390069-0", "format": "webp"}, {"image": "247390069-1", "format": "webp"}], "247390045-0": [{"image": "247390045-0", "format": "jpg"}], "247390017-0": [{"image": "247390017-0", "format": "webp"}, {"image": "247390017-1", "format": "webp"}], "p247389929": [{"image": "247389929-0", "format": "webp"}, {"image": "247389929-1", "format": "webp"}], "p247389887": [{"image": "247389887-0", "format": "jpg"}], "p247389813": [{"image": "247389813-0", "format": "webp"}, {"image": "247389813-1", "format": "webp"}], "p239768437": [{"image": "239768437-0", "format": "webp"}, {"image": "239768437-1", "format": "webp"}], "p239766399": [{"image": "239766399-0", "format": "webp"}, {"image": "239766399-1", "format": "webp"}], "p239768009": [{"image": "239768009-0", "format": "webp"}, {"image": "239768009-1", "format": "webp"}], "p239767603": [{"image": "239767603-0", "format": "webp"}, {"image": "239767603-1", "format": "webp"}], "p239765693": [{"image": "239765693-0", "format": "webp"}, {"image": "239765693-1", "format": "webp"}], "239765463-0": [{"image": "239765463-0", "format": "webp"}, {"image": "239765463-1", "format": "webp"}], "239765227-0": [{"image": "239765227-0", "format": "webp"}], "239764641-0": [{"image": "239764641-0", "format": "webp"}, {"image": "239764641-1", "format": "webp"}], "239764045-0": [{"image": "239764045-0", "format": "webp"}, {"image": "239764045-1", "format": "webp"}], "p231159699": [{"image": "p231159699", "format": "jpg"}], "p231157895": [{"image": "p231157895", "format": "jpg"}], "p231157129": [{"image": "231157129-0", "format": "webp"}], "p231156421": [{"image": "231156421-0", "format": "webp"}, {"image": "231156421-1", "format": "webp"}, {"image": "231156421-2", "format": "webp"}, {"image": "231156421-3", "format": "webp"}], "p231155717": [{"image": "231155717-0", "format": "webp"}, {"image": "231155717-1", "format": "webp"}], "p231158039": [{"image": "231158039-0", "format": "webp"}, {"image": "231158039-1", "format": "webp"}, {"image": "231158039-2", "format": "webp"}, {"image": "231158039-3", "format": "webp"}, {"image": "231158039-4", "format": "webp"}, {"image": "231158039-5", "format": "webp"}, {"image": "231158039-6", "format": "webp"}, {"image": "231158039-7", "format": "webp"}, {"image": "231158039-8", "format": "webp"}], "p231155437": [{"image": "231155437-0", "format": "webp"}, {"image": "231155437-1", "format": "webp"}, {"image": "231155437-2", "format": "webp"}, {"image": "231155437-3", "format": "webp"}], "p226579005": [{"image": "226579005-0", "format": "webp"}, {"image": "226579005-1", "format": "webp"}, {"image": "226579005-2", "format": "webp"}], "225789167-0": [{"image": "225789167-0", "format": "webp"}, {"image": "225789167-1", "format": "webp"}, {"image": "225789167-2", "format": "webp"}, {"image": "225789167-3", "format": "webp"}], "215975489-0": [{"image": "215975489-0", "format": "webp"}, {"image": "215975489-1", "format": "webp"}], "225786743-0": [{"image": "225786743-0", "format": "webp"}, {"image": "225786743-1", "format": "webp"}, {"image": "225786743-2", "format": "webp"}, {"image": "225786743-3", "format": "webp"}], "221725937-0": [{"image": "221725937-0", "format": "webp"}, {"image": "221725937-1", "format": "webp"}, {"image": "221725937-2", "format": "webp"}, {"image": "221725937-3", "format": "webp"}], "p221812723": [{"image": "221812723-0", "format": "webp"}, {"image": "221812723-1", "format": "webp"}, {"image": "221812723-2", "format": "webp"}, {"image": "221812723-3", "format": "webp"}], "p214122667": [{"image": "p214122667", "format": "jpg"}], "p214115599": [{"image": "214115599-0", "format": "webp"}, {"image": "214115599-1", "format": "webp"}], "p214114963": [{"image": "214114963-0", "format": "webp"}, {"image": "214114963-1", "format": "webp"}], "p214114189": [{"image": "214114189-0", "format": "webp"}, {"image": "214114189-1", "format": "webp"}], "p214112383": [{"image": "214112383-0", "format": "jpg"}, {"image": "214112383-1", "format": "jpg"}], "p209141731": [{"image": "209141731-0", "format": "webp"}, {"image": "209141731-1", "format": "webp"}], "p209141391": [{"image": "209141391-0", "format": "webp"}, {"image": "209141391-1", "format": "webp"}], "209140643-0": [{"image": "209140643-0", "format": "jpg"}, {"image": "209140643-1", "format": "jpg"}], "209140151-0": [{"image": "209140151-0", "format": "webp"}, {"image": "209140151-1", "format": "webp"}], "204449185-0": [{"image": "204449185-0", "format": "webp"}, {"image": "204449185-1", "format": "webp"}], "202956239-0": [{"image": "202956239-0", "format": "webp"}, {"image": "202956239-1", "format": "webp"}, {"image": "202956239-2", "format": "webp"}], "p191777843": [{"image": "191777843-0", "format": "jpg"}, {"image": "191777843-1", "format": "jpg"}, {"image": "191777843-2", "format": "jpg"}], "p186105335": [{"image": "186105335-0", "format": "jpg"}, {"image": "186105335-1", "format": "jpg"}, {"image": "186105335-2", "format": "jpg"}], "p181785397": [{"image": "181785397-0", "format": "webp"}, {"image": "181785397-1", "format": "webp"}, {"image": "181785397-2", "format": "webp"}, {"image": "181785397-3", "format": "webp"}], "p178576611": [{"image": "178576611-0", "format": "jpg"}, {"image": "178576611-1", "format": "jpg"}], "p176696457": [{"image": "176696457-0", "format": "jpg"}, {"image": "176696457-1", "format": "jpg"}, {"image": "176696457-2", "format": "jpg"}], "p175116095": [{"image": "175116095-0", "format": "jpg"}, {"image": "175116095-1", "format": "jpg"}, {"image": "175116095-2", "format": "jpg"}], "p169476013": [{"image": "169476013-0", "format": "jpg"}, {"image": "169476013-1", "format": "jpg"}], "p168463417": [{"image": "168463417-0", "format": "webp"}, {"image": "168463417-1", "format": "webp"}], "168076787-0": [{"image": "168076787-0", "format": "webp"}, {"image": "168076787-1", "format": "webp"}], "163813147-0": [{"image": "163813147-0", "format": "webp"}], "163813009-0": [{"image": "163813009-0", "format": "png"}, {"image": "163813009-1", "format": "png"}], "163440391-0": [{"image": "163440391-0", "format": "jpg"}], "p163439889": [{"image": "163439889-0", "format": "jpg"}], "p160376639": [{"image": "160376639-0", "format": "webp"}, {"image": "160376639-1", "format": "webp"}, {"image": "160376639-2", "format": "webp"}], "p157647151": [{"image": "157647151-0", "format": "jpg"}, {"image": "157647151-1", "format": "jpg"}, {"image": "157647151-2", "format": "jpg"}], "p160376563": [{"image": "160376563-0", "format": "webp"}, {"image": "160376563-1", "format": "webp"}], "p157647251": [{"image": "157647251-0", "format": "png"}], "p157646963": [{"image": "157646963-0", "format": "jpg"}, {"image": "157646963-1", "format": "jpg"}], "p157646175": [{"image": "157646175-0", "format": "png"}], "p157645509": [{"image": "157645509-0", "format": "webp"}], "156937501-0": [{"image": "156937501-0", "format": "webp"}], "156937063-0": [{"image": "156937063-0", "format": "jpg"}, {"image": "156937063-1", "format": "jpg"}], "p156937189": [{"image": "156937189-0", "format": "webp"}, {"image": "156937189-1", "format": "webp"}], "p156936871": [{"image": "156936871-0", "format": "webp"}, {"image": "156936871-1", "format": "webp"}], "p156935845": [{"image": "156935845-0", "format": "webp"}, {"image": "156935845-1", "format": "webp"}], "p156935117": [{"image": "156935117-0", "format": "webp"}], "p156934813": [{"image": "156934813-0", "format": "webp"}, {"image": "156934813-1", "format": "webp"}], "p156934457": [{"image": "156934457-0", "format": "webp"}, {"image": "156934457-1", "format": "webp"}, {"image": "156934457-2", "format": "webp"}], "p156934277": [{"image": "156934277-0", "format": "jpg"}], "p148700633": [{"image": "148700633-0", "format": "webp"}]});
+Object.assign(projectPieces, {
+  sede21:[{image:'sede21',mockup:'fachada'},{image:'sede21'}],
+  diplomado:[{image:'diplomado',mockup:'poster'},{image:'diplomado'}],
+  induccion:[{image:'induccion',mockup:'phone'},{image:'induccion'}],
+  carnet:[{image:'carnet',format:'svg',mockup:'badge'},{image:'carnet',format:'svg'}],
+  contrataciones:[{image:'contrataciones',mockup:'phone'},{image:'contrataciones'}],
+  compadre:[{image:'compadre',mockup:'menu'},{image:'compadre'}],
+  sede20:[{image:'sede20',mockup:'phone'},{image:'sede20',videoFile:'sede20.mp4'}]
+});
+
+function createMockup(slide) {
+  const scene=document.createElement('div');
+  scene.className='mock-scene mock-'+slide.mockup;
+  scene.setAttribute('role','img');
+  scene.setAttribute('aria-label','Mockup de '+(currentProject?.title||'proyecto'));
+  const decor=document.createElement('div'); decor.className='mock-decor';
+  const frame=document.createElement('div'); frame.className='mock-frame';
+  const art=document.createElement('img'); art.src=imageSource(slide); art.alt=''; art.loading='lazy';
+  frame.append(art); scene.append(decor,frame);
+  return scene;
+}
+
 let currentProject;
 let visibleProjects = projects;
 let activeTrigger;
@@ -702,7 +735,11 @@ function createCard(project, index) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-label', `Ver proyecto: ${project.title}`);
   button.innerHTML = '<span class="card-photo"><img width="808" height="632" alt="" loading="lazy" decoding="async"><span aria-hidden="true">Ver proyecto</span></span><span class="card-caption"><span></span><span></span></span>';
-  button.querySelector('img').src = imageSource(project);
+  const cover=button.querySelector('.card-photo');
+  if (project.mockup) {
+    cover.querySelector('img').remove();
+    cover.prepend(createMockup(project));
+  } else cover.querySelector('img').src=imageSource(project);
   const caption = button.querySelector('.card-caption');
   const heading = document.createElement('span');
   heading.className = 'card-title';
@@ -738,6 +775,9 @@ function renderProjects(category, announce = true) {
 
 const stage = document.querySelector('#viewer-stage');
 const videoHost = document.querySelector('#case-video');
+const mockHost=document.createElement('div');
+mockHost.id='case-mockup';
+stage.append(mockHost);
 const thumbs = document.querySelector('#case-thumbs');
 const zoom = document.querySelector('#zoom-piece');
 const previous = document.querySelector('#piece-prev');
@@ -758,9 +798,19 @@ function showSlide(index) {
   const slide = slides[slideIndex];
   resetZoom();
   videoHost.replaceChildren();
-  caseImage.hidden = !!slide.video;
-  zoom.hidden = !!slide.video;
-  if (slide.video) {
+  mockHost.replaceChildren();
+  caseImage.hidden = !!(slide.video || slide.videoFile || slide.mockup);
+  zoom.hidden = !!(slide.video || slide.videoFile || slide.mockup);
+  if (slide.mockup) {
+    mockHost.append(createMockup(slide));
+  } else if (slide.videoFile) {
+    const player=document.createElement('video');
+    player.controls=true; player.playsInline=true; player.preload='metadata';
+    player.poster=imageSource(currentProject);
+    player.src=slide.videoFile;
+    player.setAttribute('aria-label',currentProject.title);
+    videoHost.append(player);
+  } else if (slide.video) {
     const player = document.createElement('iframe');
     player.title = currentProject.title + ' · Video ' + (slideIndex + 1);
     player.allowFullscreen = true;
@@ -781,15 +831,15 @@ function showSlide(index) {
 function openProject(project, trigger) {
   currentProject = project;
   activeTrigger = trigger;
-  slides = includePlayers && project.videos?.length
-    ? project.videos.map(video => ({video}))
-    : projectPieces[project.image];
+  slides = project.mockup ? projectPieces[project.image]
+    : (includePlayers && project.videos?.length
+      ? project.videos.map(video => ({video})) : projectPieces[project.image]);
   thumbs.replaceChildren();
   if (slides.length > 1) slides.forEach((slide, i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', 'Ver pieza ' + (i + 1));
-    if (slide.video) button.textContent = '▶ ' + (i + 1);
+    if (slide.video || slide.videoFile) button.textContent = '▶ ' + (i + 1);
     else {
       const image = document.createElement('img');
       image.alt = '';
@@ -894,12 +944,4 @@ document.querySelector('#case-next').addEventListener('click', () => {
   const index = (visibleProjects.indexOf(currentProject) + 1) % visibleProjects.length;
   openProject(visibleProjects[index], activeTrigger);
 });
-const tickerControl = document.querySelector('#ticker-control');
-tickerControl.addEventListener('click', () => {
-  const paused = tickerControl.getAttribute('aria-pressed') !== 'true';
-  tickerControl.setAttribute('aria-pressed', String(paused));
-  document.querySelector('.ticker-track').style.animationPlayState = paused ? 'paused' : 'running';
-  tickerControl.textContent = paused ? 'Reanudar' : 'Pausar';
-});
-
 dialog.addEventListener('close', () => videoHost.replaceChildren());
