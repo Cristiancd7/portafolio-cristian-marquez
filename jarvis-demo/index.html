@@ -1,0 +1,140 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101519"><title>JARVIS · Oficina 3D demo</title><style>:root{color-scheme:dark;--bg:#101519;--line:#2d383b;--muted:#a6b5b3;--accent:#d4fd87;--surface:#1a2226}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7ef;font:16px/1.5 system-ui,sans-serif}button,a,input{font:inherit}a{color:inherit;text-decoration:none}button{border:1px solid var(--line);background:#212a2e;color:#ecf2ed;border-radius:9px;padding:8px 12px;cursor:pointer}button:hover,a.back:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{height:66px;border-bottom:1px solid var(--line);padding:0 clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:8px}.logo{display:flex;align-items:center;gap:9px;font-weight:850;letter-spacing:.06em}.logo span{color:var(--accent);font-size:25px}.logo small,.back,.hint,.desc,.foot{color:var(--muted)}.logo small,.back{font-size:14px}.back{border:1px solid var(--line);padding:6px 10px;border-radius:9px}main{max-width:1500px;margin:auto;padding:clamp(18px,4vw,50px)}.intro{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:21px}.kicker{font-size:12px;letter-spacing:.16em;font-weight:850;color:var(--accent);margin:0 0 5px}.intro h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.085em;line-height:1.02;margin:0 0 8px}.intro h1 span{color:var(--accent)}.desc,.hint,.foot{margin:0}.intro button{white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:12px}.stage{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 49%,#324546,#182125 75%);min-height:580px}.stage canvas,.pins{position:absolute;inset:0;width:100%;height:100%}.stage canvas{touch-action:pan-y;cursor:grab}.stage canvas:active{cursor:grabbing}.pins{pointer-events:none}.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;padding:3px 8px;background:#101918ed;font-size:12px;border-color:#6e8179;white-space:nowrap;font-weight:750}.pin[aria-pressed=true]{background:var(--accent);color:#142016;border-color:var(--accent)}.stage-top,.stage-bottom{position:absolute;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:5px;pointer-events:none;font-size:12px;color:#dfebe3;font-weight:720}.stage-top{top:13px;letter-spacing:.1em}.stage-top span,.stage-bottom>span{border-radius:5px;padding:5px 7px;background:#11191ad9}.stage-bottom{bottom:13px}.view-buttons{display:flex;gap:5px;pointer-events:auto}.view-buttons button{font-size:14px;min-width:34px;background:#172123e8}aside{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px}h2{margin:0;font-size:24px;letter-spacing:-.04em}.hint{font-size:14px}#team{display:grid;gap:6px;margin:16px 0}.person{display:flex;align-items:center;text-align:left;gap:9px;padding:8px;width:100%;min-width:0}.person[aria-pressed=true]{border-color:var(--accent);background:#2d3828}.badge{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;color:#121a19;font-weight:850;flex:none;font-size:13px}.person small,.person strong{display:block;white-space:normal;overflow-wrap:anywhere}.person small{color:#c1ceca;font-size:13px}.person strong{font-size:14px}#detail{border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font-size:14px}#detail strong{color:#fff;display:block}.foot{font-size:13px;margin-top:12px}dialog{background:var(--surface);color:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;width:min(94vw,540px);max-height:91dvh}dialog::backdrop{background:#000b}.edit-top,.edit-actions{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}.edit-actions{margin:14px 0 0}input{width:100%;min-width:0;color:#fff;background:#12191b;border:1px solid #52615d;padding:8px;border-radius:7px;margin:4px 0}.field{display:grid;grid-template-columns:24px 1fr 1fr;gap:6px;align-items:center}.accent{background:var(--accent);color:#182114;border-color:var(--accent);font-weight:800}.accent:hover{color:#182114}.field span{color:var(--muted)}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.stage{min-height:440px;height:62vw;max-height:550px}#team{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}@media(max-width:480px){.intro{align-items:start}.intro button{font-size:14px;margin-top:16px;padding:8px}.intro h1{font-size:44px}.stage{min-height:355px;height:98vw}.stage-top{font-size:10px;left:8px;right:8px}.pin{font-size:11px;padding:2px 5px}.stage-bottom{left:8px;right:8px}}
+.live{margin-top:14px;border:1px solid var(--line);background:var(--surface);padding:17px;border-radius:16px}.live-head,.job-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.live-head span{font-size:13px;color:var(--muted)}.live-head .connected{color:var(--accent)}.live-head .connected:before{content:'● ';font-size:11px}.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:8px;margin-top:11px}.job,.empty{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#141d21;overflow-wrap:anywhere}.empty{margin:0;color:var(--muted);font-size:14px}.job-station{padding:2px 6px;font-size:13px}.job-status{font-size:13px;font-weight:750;text-align:right}.job strong{display:block;margin-top:7px}.job p{margin:2px 0;color:var(--muted);font-size:14px}.pin.working{box-shadow:0 0 0 2px #d4fd87,0 0 14px #d4fd8755}.person.working{border-color:var(--accent)}
+</style></head>
+<body><header><div class="logo"><span>✳</span> JARVIS <small>/ DEMO</small></div><span class="back">Vista pública</span></header>
+<main><div class="intro"><div><p class="kicker">DEMO PÚBLICA · COWORKING</p><h1>La oficina<span>.</span></h1><p class="desc">Recorre el coworking 3D y prueba cómo se asignan los encargos.</p></div><button class="accent" id="sampleTask">Probar encargo</button></div>
+<div class="workspace"><section class="stage" aria-label="Oficina coworking 3D"><canvas id="world" aria-hidden="true"></canvas><div id="pins" class="pins"></div><div class="stage-top"><span>PLANTA ABIERTA</span><span id="mode">EQUIPO DE EJEMPLO</span></div><div class="stage-bottom"><span>Arrastra para girar</span><div class="view-buttons"><button id="less" aria-label="Alejar vista">−</button><button id="more" aria-label="Acercar vista">+</button><button id="reset">Centrar</button></div></div></section>
+<aside><p class="kicker">DIRECTORIO</p><h2>Equipo de ejemplo</h2><p class="hint">Toca una persona o elige su puesto.</p><div id="team"></div><div id="detail" role="status"></div></aside></div>
+<section class="live" aria-labelledby="liveTitle"><div class="live-head"><div><p class="kicker">RECORRIDO INTERACTIVO</p><h2 id="liveTitle">Tareas de ejemplo</h2></div><span id="connection" role="status">Simulación</span></div><p class="hint">Elige un puesto y toca «Probar encargo». Su avatar se activa y verás las etapas de una tarea ficticia.</p><div id="jobs" class="jobs"></div></section><p class="foot">Esta demo no conecta con ChatGPT, cámaras ni tareas de ninguna empresa.</p></main>
+<script>'use strict';
+const $=id=>document.getElementById(id), cv=$('world'), ctx=cv.getContext('2d');
+const colors=['#a4dec4','#8bc5ff','#f9aa93','#d1b6f7','#ffe28a'];
+const initial={company:'',people:[['Diseño','Diseño gráfico'],['Video','Producción audiovisual'],['Marketing','Marketing'],['Operaciones','Operaciones'],['Tecnología','Tecnología']]};
+let profile=initial, active=0, yaw=.68, pitch=.61, zoom=1, pan=0, W=0,H=0,S=1,dpr=1, boxes=[], canvasDirty=true;
+
+const seats=[[2.1,4.15,1],[6,4.15,1],[10,4.15,1],[3.45,8.25,-1],[9.85,8.15,1]];
+const stations=['design','video','marketing','operations','tech'];
+const statuses={working:'En curso',waiting:'En espera',done:'Terminado',failed:'No completado'};
+const statusColor={working:'#d4fd87',waiting:'#ffd186',done:'#a4dec4',failed:'#f7a4a3'};
+let jobs=[],online=true;
+function running(i){return online&&jobs.some(j=>j.station===stations[i]&&j.status==='working');}
+const labels=['Estudio creativo','Edición','Mesa de campañas','Mesa de reuniones','Puesto de tecnología'];
+const scenes=['Un monitor de composición y muestras de color.','Doble monitor y pantalla con una línea de tiempo.','Pantallas de campaña y espacio para notas.','Mesa colaborativa y pizarra de proyectos.','Monitores de trabajo y estantería de equipos.'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const pinEls=[], cards=[];
+const el=(t,c,v)=>{const e=document.createElement(t);if(c)e.className=c;if(v)e.textContent=v;return e};
+function title(i){return profile.people[i][0]||'Puesto '+(i+1)}
+function select(i){active=i;for(let n=0;n<5;n++){pinEls[n].setAttribute('aria-pressed',String(i===n));cards[n].setAttribute('aria-pressed',String(i===n));}const d=$('detail');d.replaceChildren(el('strong','',labels[i]),document.createTextNode(scenes[i]));canvasDirty=true}
+function directory(){
+ $('mode').textContent=profile.company||(profile===initial?'EQUIPO DE EJEMPLO':'EQUIPO PERSONALIZADO');
+ $('pins').replaceChildren();$('team').replaceChildren();
+ for(let i=0;i<5;i++){
+  const p=el('button','pin', title(i));p.setAttribute('aria-label','Ver puesto de '+title(i));p.onclick=()=>select(i);$('pins').append(p);pinEls[i]=p;
+  const b=el('button','person'), badge=el('span','badge',title(i).slice(0,2).toUpperCase()), field=el('span');badge.style.background=colors[i];field.append(el('strong','',title(i)),el('small','',profile.people[i][1]||labels[i]));b.append(badge,field);b.onclick=()=>select(i);$('team').append(b);cards[i]=b;
+ } select(active);showJobs();
+}
+function project(x,y,z){x-=6;z-=4.9;const d=x*Math.sin(yaw)+z*Math.cos(yaw);return [W/2+S*(x*Math.cos(yaw)-z*Math.sin(yaw)),H*.53+pan+S*(d*Math.sin(pitch)-y*Math.cos(pitch)),d]}
+function shade(hex,k){const n=parseInt(hex.slice(1),16);return 'rgb('+[n>>16,n>>8&255,n&255].map(v=>Math.min(255,Math.round(v*k))).join(',')+')'}
+function b(x,y,z,w,h,d,c,prio=0){boxes.push({x,y,z,w,h,d,c,prio})}
+function poly(points,color){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+function cube(o){const{x,y,z,w,h,d,c}=o,P=project;const A=P(x,y+h,z),B=P(x+w,y+h,z),C=P(x+w,y+h,z+d),D=P(x,y+h,z+d);poly([D,C,P(x+w,y,z+d),P(x,y,z+d)],shade(c,.78));poly([B,C,P(x+w,y,z+d),P(x+w,y,z)],shade(c,.61));poly([A,B,C,D],c)}
+function table(x,z,w,d,c='#b28765'){b(x,.97,z,w,.12,d,c);for(const dx of [.13,w-.21])for(const dz of [.12,d-.2])b(x+dx,0,z+dz,.085,.98,.085,'#414d4c')}
+function chair(x,z,dir,c='#435452'){b(x-.25,.5,z-.26,.5,.12,.5,c);b(x-.21,.61,z+(dir>0?.16:-.24),.42,.55,.08,c);b(x-.055,.08,z-.055,.11,.45,.11,'#252c30');b(x-.24,.04,z-.23,.48,.055,.46,'#303837')}
+function screen(x,z,w,theme){
+ b(x+w*.36,1.1,z+.04,w*.28,.21,.10,'#313d45');b(x,1.28,z,w,.47,.09,'#293f45');
+ b(x+.035,1.32,z+.091,w-.07,.39,.013,'#102d35',.025);
+ for(let i=0;i<3;i++)b(x+.07,1.4+i*.082,z+.107,(w-.13)*(.53+.17*(i%2)),.032,.014,theme,.05);
+ b(x,1.095,z+.23,w*.64,.025,.19,'#344746')
+}
+function plant(x,z,sz){b(x,0,z,sz,.47,sz,'#a06b53');b(x+.1,.44,z+.1,sz-.2,.04,sz-.2,'#3e4232');for(let i=0;i<5;i++){const a=i*2.4;b(x+sz/2-.11+Math.sin(a)*sz*.34,.64+(i%3)*.16,z+sz/2-.10+Math.cos(a)*sz*.29,.23,.45+(i%2)*.15,.22,['#4f7f5d','#72a878','#547851'][i%3]);}b(x+sz*.48,.47,z+sz*.48,.07,.8,.07,'#55764a')}
+function sofa(x,z,w,c){b(x,.13,z,w,.4,.9,c);b(x,.54,z,w,.47,.23,c);b(x,.5,z,.2,.26,.85,c);b(x+w-.2,.5,z,.2,.26,.85,c);for(let i=0;i<2;i++)b(x+.24+i*(w-.46)/2,.52,z+.26,(w-.51)/2,.12,.61,shade(c,1.08));}
+const skins=['#cc946c','#9c654b','#e3b28f','#bb815d','#e4b199'], hairs=['#433530','#201c25','#47312b','#372c21','#45352b'];
+function avatar(i,t){const[x,z,dir]=seats[i],col=colors[i], skin=skins[i],dz=(reduced.matches||!running(i))?0:Math.sin(t*9+i)*.062, y=.66;chair(x,z,dir);
+ b(x-.21,y,z-.15,.42,.57,.3,col,.012);b(x-.045,1.19,z-.04,.09,.15,.11,skin);
+ b(x-.145,1.31,z-.14,.29,.31,.27,skin,.022);b(x-.156,1.55,z-.153,.312,.105,.29,hairs[i],.04);b(x-.15,1.37,z+(dir>0?.08:-.15),.30,.2,.064,hairs[i],.03);
+ const face=z+(dir>0?-.141:.132);if(dir<0){for(const dx of [-.076,.053])b(x+dx,1.465,face,.026,.032,.018,'#363232',.056)}
+ for(const side of [-1,1]){const xx=x+side*.24;
+ b(xx-.07,1.01,z-.075,.14,.2,.15,shade(col,.9),.018);
+ b(xx-.065,1.035+dz*side,z+(dir>0?-.29:.055),.13,.11,.24,skin,.023);
+ b(x+side*.11-.075,.57,z+(dir>0?-.38:.08),.15,.16,.38,'#46505f',.01);
+ b(x+side*.11-.065,.25,z+(dir>0?-.37:.23),.13,.36,.13,'#46505f',.015);
+ b(x+side*.11-.076,.12,z+(dir>0?-.46:.22),.15,.15,.23,'#292d39',.016);}
+}
+function render(ms){
+ if(!W||!H)return;
+ boxes=[];ctx.clearRect(0,0,W,H);
+ cube({x:-.22,y:-.3,z:-.22,w:12.45,h:.30,d:10.05,c:'#647165'});
+ for(let x=0;x<12;x++)for(let z=0;z<10;z++)cube({x:x+.01,y:-.027,z:z+.01,w:.98,h:.03,d:.98,c:['#bbac90','#c5b69a','#c4ae8e','#c0b294'][(x*7+z*11)%4]});
+ // Distant walls and glass: drawn first so they do not occlude the people.
+ for(const o of [
+ {x:0,y:0,z:0,w:.12,h:2.34,d:9.92,c:'#a3b7b1'},
+ {x:0,y:0,z:0,w:12,h:2.34,d:.13,c:'#b7c5b8'},
+ {x:.15,y:1.16,z:.135,w:11.7,h:1,d:.023,c:'#38505a'},
+ ...[.33,2.63,4.93,7.23,9.53].map((x,i)=>({x,y:1.27,z:.163,w:2.08,h:.78,d:.032,c:i%2?'#79a0a3':'#92b6b2'})),
+ {x:.124,y:.83,z:5.0,w:.03,h:1.0,d:3.25,c:'#405d60'},
+ {x:.159,y:.91,z:5.2,w:.023,h:.84,d:2.85,c:'#759b9c'},
+ {x:.126,y:.92,z:1.45,w:.035,h:1.13,d:2.5,c:'#735c55'},
+ {x:.163,y:1.03,z:1.62,w:.035,h:.91,d:2.16,c:'#d0ba91'}
+ ])cube(o);
+ cube({x:.72,y:.002,z:6.13,w:4.38,h:.028,d:3.38,c:'#738e84'});cube({x:7.72,y:.002,z:6.29,w:3.98,h:.026,d:3.12,c:'#a88977'});
+ for(let i=0;i<3;i++){const x=seats[i][0];table(x-1.09,2.55,2.18,1.16);screen(x-.75,2.72,.77,colors[i]);screen(x+.13,2.68,.68,colors[i]);b(x+.77,1.09,3.34,.13,.18,.13,'#dde0c8');}
+ table(1.28,6.65,2.82,1.12,'#b58c6d');b(1.72,1.09,7.08,.72,.045,.46,'#dccbb0');b(2.77,1.09,6.95,.57,.045,.42,'#748a8b');chair(2.13,8.18,-1);
+ table(8.61,6.69,2.52,1.07);screen(8.98,6.82,.81,colors[4]);screen(9.94,6.79,.71,'#aed5c4');
+ sofa(4.98,.65,2.25,'#536f67');table(5.17,1.84,1.78,.48,'#936e55');
+ b(.4,0,4.3,.46,.95,1.27,'#99785f');b(.46,.95,4.34,.42,.027,1.18,'#caad84');
+ b(10.41,0,.51,1.26,1.02,.55,'#9b775e');b(10.39,1.02,.48,1.30,.06,.59,'#ceb091');
+ for(let j=0;j<4;j++)b(10.66+j*.17,1.09,.68,.13,.29,.27,colors[j]);
+ plant(.47,.55,.64);plant(11.02,4.93,.68);plant(.43,8.98,.56);plant(7.2,8.73,.51);
+ seats.forEach((p,i)=>{if(i===active||running(i)){const[x,z]=p;cube({x:x-.39,y:.024,z:z-.42,w:.78,h:.023,d:.83,c:running(i)?'#d4fd87':'#92bb9e'});}avatar(i,ms/1000)});
+ const depth=o=>project(o.x+o.w*.5,o.y+o.h*.5,o.z+o.d*.5)[2]+o.prio;
+ boxes.sort((a,b)=>depth(a)-depth(b));boxes.forEach(cube);
+ seats.forEach(([x,z],i)=>{const [px,py]=project(x,1.8,z);const p=pinEls[i];p.style.left=px+'px';p.style.top=py+'px';p.hidden=px<16||px>W-16||py<26||py>H-55});
+}
+function resize(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);scale()}
+function scale(){S=Math.min(W/16.8,H/9.4)*zoom;canvasDirty=true}
+function magnify(v){zoom=Math.max(.7,Math.min(1.65,zoom*v));scale()}
+$('less').onclick=()=>magnify(.86);$('more').onclick=()=>magnify(1.16);
+$('reset').onclick=()=>{yaw=.68;pitch=.61;zoom=1;pan=0;scale()};
+let drag=null;
+cv.onpointerdown=e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;yaw=Math.min(1.28,Math.max(.16,yaw+(e.clientX-drag.x)*.006));pitch=Math.min(.91,Math.max(.42,pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY;canvasDirty=true};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+directory();new ResizeObserver(resize).observe(cv);resize();
+let last=0;function frame(ms){if(canvasDirty||(!reduced.matches&&online&&jobs.some(j=>j.status==='working')&&ms-last>46)){render(ms);last=ms;canvasDirty=false}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+
+function showJobs(){
+ const p=$('jobs'); if(!p)return;
+ for(let i=0;i<5;i++){
+  const on=running(i); pinEls[i].classList.toggle('working',on); cards[i].classList.toggle('working',on);
+  pinEls[i].textContent=(on?'● ':'')+title(i);
+ }
+ p.replaceChildren();
+ if(!jobs.length){p.append(el('p','empty',online?'Todavía no hay encargos de ejemplo.':'Esperando conexión con el tablero.'));return;}
+ for(const j of jobs){
+  const i=stations.indexOf(j.station);if(i<0||!statuses[j.status])continue;
+  const card=el('article','job');
+  const row=el('div','job-head'), tag=el('span','job-status',statuses[j.status]);tag.style.color=statusColor[j.status];
+  const station=el('button','job-station',title(i));station.onclick=()=>{select(i);cv.closest('.stage').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});};
+  row.append(station,tag);
+  card.append(row,el('strong','',j.title),el('p','',j.detail));p.append(card);
+ }
+}
+
+const examples=[
+ ['Preparar portada de un carrusel','Revisando la jerarquía del título.','Probando la composición y el contraste.','Portada ficticia lista para revisión.'],
+ ['Preparar un reel de 20 segundos','Ordenando los planos del ejemplo.','Ajustando ritmo y duración.','Secuencia ficticia lista.'],
+ ['Escribir un anuncio para redes','Definiendo el público del ejemplo.','Redactando un gancho y una llamada a la acción.','Anuncio de ejemplo listo.'],
+ ['Organizar una entrega','Ordenando los pasos del encargo.','Comprobando responsables ficticios.','Lista de entrega de ejemplo lista.'],
+ ['Revisar el sitio de muestra','Inspeccionando los archivos ficticios.','Comprobando los enlaces del ejemplo.','Revisión ficticia terminada.']
+];
+let elapsed=[];
+$('sampleTask').onclick=()=>{
+ elapsed.forEach(clearTimeout);elapsed=[];
+ const i=active,[title,first,second,last]=examples[i];
+ const j={station:stations[i],title,status:'working',detail:first};
+ jobs=[j];showJobs();canvasDirty=true;
+ elapsed.push(setTimeout(()=>{j.detail=second;showJobs()},1400));
+ elapsed.push(setTimeout(()=>{j.status='done';j.detail=last;showJobs();canvasDirty=true},3400));
+};
+</script></body></html>
