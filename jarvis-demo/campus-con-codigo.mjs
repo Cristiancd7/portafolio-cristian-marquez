@@ -2,7 +2,7 @@ const CAMPUS_ASSETS = {"/campus/": ["text/html; charset=utf-8", "<!doctype html>
 const TE=new TextEncoder();
 const COOKIE='__Host-jarvis-visit';
 const TTL=12*60*60;
-const baseHeaders={'cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex, nofollow','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; connect-src 'self'"};
+const baseHeaders={'cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'same-origin','x-robots-tag':'noindex, nofollow','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; connect-src 'self'"};
 const html=(s,status=200)=>new Response(s,{status,headers:{...baseHeaders,'content-type':'text/html; charset=utf-8'}});
 const redirect=(where,cookie)=>new Response(null,{status:303,headers:{...baseHeaders,location:where,...(cookie?{'set-cookie':cookie}:{})}});
 const hex=buffer=>[...new Uint8Array(buffer)].map(v=>v.toString(16).padStart(2,'0')).join('');
@@ -25,7 +25,10 @@ async function visitor(req,e){
 }
 function originOk(req,u){
  const origin=req.headers.get('origin');
- return (!origin||origin===u.origin)&&req.headers.get('sec-fetch-site')!=='cross-site';
+ const context=req.headers.get('sec-fetch-site');
+ if(context==='cross-site')return false;
+ if(origin==='null')return context==='same-origin';
+ return !origin||origin===u.origin;
 }
 export default {async fetch(req,env){
  const u=new URL(req.url),path=u.pathname,method=req.method;
